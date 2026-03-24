@@ -1,0 +1,102 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+const HistoryPage = ({ user }) => {
+  const [history, setHistory] = useState([]);
+
+  useEffect(() => {
+    const fetchHistory = async () => {
+      try {
+        const res = await axios.get(
+          "http://localhost:5000/api/deployments/history",
+        );
+        setHistory(res.data);
+      } catch (err) {
+        console.error("Failed to fetch history");
+      }
+    };
+    fetchHistory();
+  }, []);
+
+  return (
+    <div style={{ padding: "40px", width: "100%" }}>
+      <h2 style={{ color: "#f1f5f9", marginBottom: "24px" }}>
+        📜 Deployment History
+      </h2>
+
+      <div style={tableWrapper}>
+        <table style={tableStyle}>
+          <thead>
+            <tr style={headerRowStyle}>
+              <th style={thStyle}>ID</th>
+              <th style={thStyle}>Operator</th>
+              <th style={thStyle}>Branch</th>
+              <th style={thStyle}>Status</th>
+              <th style={thStyle}>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {history.map((item) => (
+              <tr key={item._id} style={rowStyle}>
+                <td style={tdStyle}>
+                  <code style={{ color: "#38bdf8" }}>{item.deployId}</code>
+                </td>
+                <td style={tdStyle}>{item.user}</td>
+                <td style={tdStyle}>
+                  <code>{item.branch}</code>
+                </td>
+                <td style={tdStyle}>
+                  <span style={statusBadge(item.status)}>{item.status}</span>
+                </td>
+                <td style={tdStyle}>
+                  {new Date(item.timestamp).toLocaleString()}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+// --- Modern Dark Styles ---
+const tableWrapper = {
+  backgroundColor: "#1e293b",
+  borderRadius: "16px",
+  overflow: "hidden",
+  border: "1px solid rgba(255,255,255,0.05)",
+};
+const tableStyle = {
+  width: "100%",
+  borderCollapse: "collapse",
+  color: "#cbd5e1",
+  textAlign: "left",
+};
+const headerRowStyle = { backgroundColor: "rgba(0,0,0,0.2)" };
+const thStyle = {
+  padding: "16px",
+  fontSize: "0.85rem",
+  textTransform: "uppercase",
+  color: "#94a3b8",
+};
+const tdStyle = {
+  padding: "16px",
+  borderBottom: "1px solid rgba(255,255,255,0.02)",
+};
+const rowStyle = { transition: "0.2s" };
+
+const statusBadge = (status) => ({
+  padding: "4px 10px",
+  borderRadius: "6px",
+  fontSize: "0.75rem",
+  fontWeight: "bold",
+  backgroundColor:
+    status === "Success"
+      ? "rgba(74, 222, 128, 0.1)"
+      : "rgba(251, 113, 133, 0.1)",
+  color: status === "Success" ? "#4ade80" : "#fb7185",
+  border: `1px solid ${status === "Success" ? "#4ade8033" : "#fb718533"}`,
+});
+
+export default HistoryPage;

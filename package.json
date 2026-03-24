@@ -1,0 +1,16 @@
+{
+  "name": "devops-monitoring",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "cd client && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "install:all": "npm install && npm run client:install",
+    "client:install": "cd client && npm install",
+    "lint": "cd client && npm run lint"
+  }
+}
