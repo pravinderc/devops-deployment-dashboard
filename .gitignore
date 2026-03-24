@@ -1,6 +1,12 @@
 node_modules/
-.env
+.env*
 dist/
 build/
 .DS_Store
 *.log
+logs/
+coverage/
+.nyc_output
+.cache/
+.parcel-cache
+
